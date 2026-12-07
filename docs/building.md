@@ -55,11 +55,15 @@ setup stops if a game is running.
      character shadows 12 to 13% in a crowd ([measurements.md](measurements.md#in-a-crowd)).
      The 70% draw distance and the wet streets are not measured.
    - enhanced, experimental: the maximum, then values past the top of the game's menu: the
-     draw distances times 1.4 and more cars and pedestrians (35 of each in place of 25, density
-     2 in place of 1.5). Tried by eye with Revived on an M4, not measured: it costs frame rate,
-     most in busy streets. Settings no menu shows, such as the shadow resolution, are left
-     alone: they would have to go into `autoexec.cfg`, and Revived's launcher puts its own copy
-     of that file back when it starts the game.
+     draw distances times 1.4, more cars and pedestrians (35 of each in place of 25, density
+     2 in place of 1.5) and 8 anti-aliasing samples asked for in place of 2. The game takes
+     the highest count the graphics chip gives, which is 4 on an M4
+     ([client-notes.md](client-notes.md#settings)). Tried by eye with Revived on an M4, not
+     measured: it costs frame rate, most in busy streets. Of the anti-aliasing, only that the
+     game keeps the value over a start is seen. Its look and its cost are not judged yet.
+     Settings no menu shows, such as the shadow resolution, are left alone: they would have to
+     go into `autoexec.cfg`, and Revived's launcher puts its own copy of that file back when it
+     starts the game.
 6. **intro**, on request: `EnableSplash = 0` in each game's `useropts.cfg`.
 7. **music**, Revived only: `music = on` in its starter's music guard, and the music setting in
    its `options.cfg` and `useropts.cfg` back to 1. A later run of every step leaves

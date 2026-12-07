@@ -1554,6 +1554,8 @@ AntiAlias_Level = 0
 # The enhanced set: the maximum, then these, which go past the top of the game's menu. Experimental:
 # tried by eye with Revived on an M4, not measured. The draw distances are the menu's top times 1.4,
 # and street life has 35 cars and pedestrians in place of 25, at a density of 2 in place of 1.5.
+# Anti-aliasing asks for 8 samples in place of the menu's 2. The game steps down to the highest count
+# the graphics chip takes, which Metal gives as 4 on an M4.
 ENHANCED_DETAIL="
 DL_Ext_PrefetchRadius = 70000
 DL_Prop_PrefetchRadius = 17500
@@ -1569,6 +1571,7 @@ Richworld_MaxCars = 35
 Richworld_MaxPeddies = 35
 Richworld_CarDensityUser = 2
 Richworld_PedDensityUser = 2
+AntiAliasFSOverSample = 8
 "
 # Only settings the game keeps in options.cfg. The ones no menu shows (shadow resolution, grass and
 # reflection sizes) would have to go into autoexec.cfg, and Revived's launcher puts its own copy of
@@ -1681,7 +1684,7 @@ ScreenHeight = $SCREEN_H"
   if [ "$DETAIL" = light ]; then
     info "Draw distance held at 70%, no character shadows, no wet streets, no anti-aliasing. Everything else at its highest."
   elif [ "$DETAIL" = enhanced ]; then
-    info "Past the game's menu: draw distance 40% further, and more cars and pedestrians. Everything else at its highest."
+    info "Past the game's menu: draw distance 40% further, more cars and pedestrians, more anti-aliasing samples. Everything else at its highest."
     note "Experimental: tried by eye with Revived on an M4, not measured. It costs frame rate, most in busy streets."
   else
     info "Draw distance, shadows, wet streets, weather, grass, traffic, anti-aliasing and both screen filters."
