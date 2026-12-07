@@ -304,6 +304,10 @@ The numbers are in [measurements.md](measurements.md#in-a-crowd). What they come
 - **Background video** in the launcher (`BackgroundVideo` in `launcher-settings.json`) takes more
   than one processor core.
 - Wine's own DirectMusic freezes Revived at start. Microsoft's works.
+- **File repair**: before it starts the game, the launcher's updater can download its own copy of
+  a game file that was changed and keep the changed one next to it. Seen with `autoexec.cfg`
+  (`game files repaired (1)` in `updater.log`). It left the changed file alone on other starts, so
+  a setting written there may or may not last. `options.cfg` and `useropts.cfg` are not repaired.
 
 ## Settings
 
@@ -315,4 +319,7 @@ The numbers are in [measurements.md](measurements.md#in-a-crowd). What they come
 | `Windowed` | launcher block in `useropts.cfg` | windowed or fullscreen |
 | `MusicSystemEnable` | `options.cfg` | music |
 | `wr_wetext_enable` | `options.cfg` | wet streets |
+| `AntiAlias_Level` | `options.cfg` | the anti-aliasing box of the menu, 0 or 1. Ticking it writes twice its value to the next two settings |
+| `AntiAliasFSOverSample` | `options.cfg` | the number of anti-aliasing samples the client asks Direct3D for, 2 from the menu. When the device refuses a count, the client asks for one less until one is taken. Read from the code, not seen in a frame capture. Metal on an M4 takes 1, 2 and 4 |
+| `AntiAliasFSQuality` | `options.cfg` | the quality level asked for, held to what the device reports |
 | `WR_Reflect_EnvMap_Enable` | Revived's `autoexec.cfg`, which switches it on | wet-street reflections while it rains |
